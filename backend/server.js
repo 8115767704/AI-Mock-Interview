@@ -10,10 +10,19 @@ const aiRoutes = require("./routes/ai");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "https://ai-mock-interview-nine-xi.vercel.app",
+      "http://localhost:5173",
+    ],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
-// Authentication Routes
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/ai", aiRoutes);
@@ -26,22 +35,47 @@ app.get("/", (req, res) => {
   });
 });
 
-// Port
-const PORT = process.env.PORT || 5000;
+// MongoDB connection
+let isConnected = false;
 
-// MongoDB Connection
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("MongoDB connected successfully");
+async function connectDB() {
+  if (isConnected) return;
 
-    app.listen(PORT, () => {
-      console.log(`Backend running on http://localhost:${PORT}`);
+  await mongoose.connect(process.env.MONGODB_URI);
+  isConnected = true;
+
+  console.log("MongoDB connected successfully");
+}
+
+// Connect database for every Vercel request
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
     });
-  })
-  .catch((error) => {
-    console.error(
-      "MongoDB connection failed:",
-      error.message
-    );
-  });
+  }
+});
+
+// Export for Vercel
+module.exports = app;
+
+// Local development
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Backend running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("MongoDB connection failed:", error.message);
+    });
+}
