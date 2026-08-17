@@ -22,7 +22,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://ai-mock-interview-yvbd.vercel.app/api/auth/login",
+        "https://ai-mock-interview-yvbd.vercel.app/api/auth/login",
         {
           method: "POST",
           headers: {
