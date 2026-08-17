@@ -1,0 +1,942 @@
+/* ===============================
+   PAGE
+================================ */
+
+.resume-page {
+  min-height: 100vh;
+  background: #080d1d;
+  color: #ffffff;
+  padding-bottom: 70px;
+}
+
+
+/* ===============================
+   NAVBAR
+================================ */
+
+.resume-navbar {
+  width: 100%;
+  min-height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 7%;
+
+  background: #0d1428;
+  border-bottom: 1px solid #202a43;
+
+  box-sizing: border-box;
+}
+
+.resume-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.resume-logo span {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #9333ea
+  );
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.back-btn {
+  border: 1px solid #33415f;
+
+  background: transparent;
+  color: #ffffff;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: #18213a;
+}
+
+
+/* ===============================
+   CONTAINER
+================================ */
+
+.resume-container {
+  width: min(1000px, 90%);
+
+  margin: 50px auto;
+}
+
+
+/* ===============================
+   HEADER
+================================ */
+
+.resume-header {
+  text-align: center;
+
+  margin-bottom: 35px;
+}
+
+.resume-header p {
+  color: #8b5cf6;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 10px;
+}
+
+.resume-header h1 {
+  font-size: 42px;
+
+  margin: 0 0 12px;
+
+  font-weight: 800;
+}
+
+.resume-header span {
+  color: #9ca8c5;
+
+  font-size: 16px;
+}
+
+
+/* ===============================
+   UPLOAD CARD
+================================ */
+
+.upload-card {
+  background: #11182b;
+
+  border: 1px solid #263250;
+
+  border-radius: 18px;
+
+  padding: 45px 30px;
+
+  text-align: center;
+
+  box-shadow:
+    0 15px 40px rgba(
+      0,
+      0,
+      0,
+      0.25
+    );
+}
+
+.upload-icon {
+  width: 70px;
+  height: 70px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #6d28d9;
+
+  border-radius: 18px;
+
+  font-size: 32px;
+}
+
+.upload-card h2 {
+  margin: 0 0 10px;
+
+  font-size: 25px;
+}
+
+.upload-card p {
+  color: #9ca8c5;
+
+  line-height: 1.7;
+
+  margin-bottom: 25px;
+}
+
+
+/* ===============================
+   FILE LABEL
+================================ */
+
+.file-label {
+  display: inline-block;
+
+  background: #7c3aed;
+
+  color: white;
+
+  padding: 12px 24px;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.file-label:hover {
+  background: #6d28d9;
+
+  transform: translateY(-1px);
+}
+
+.file-label input {
+  display: none;
+}
+
+
+/* ===============================
+   SELECTED FILE
+================================ */
+
+.selected-file {
+  max-width: 600px;
+
+  margin: 25px auto 0;
+
+  padding: 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  text-align: left;
+
+  background: #0b1122;
+
+  border: 1px solid #293653;
+
+  border-radius: 10px;
+}
+
+.selected-file > span {
+  font-size: 25px;
+}
+
+.selected-file div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  overflow: hidden;
+}
+
+.selected-file strong {
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.selected-file small {
+  color: #8996b3;
+}
+
+
+/* ===============================
+   UPLOAD BUTTON
+================================ */
+
+.analyze-btn {
+  width: 100%;
+
+  max-width: 600px;
+
+  margin: 25px auto 0;
+
+  padding: 14px 20px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #9333ea
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(
+      124,
+      58,
+      237,
+      0.3
+    );
+}
+
+.analyze-btn:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* ===============================
+   UPLOAD RESULT CARD
+================================ */
+
+.result-card {
+  margin-top: 30px;
+
+  padding: 35px;
+
+  background: #11182b;
+
+  border: 1px solid #263250;
+
+  border-radius: 18px;
+}
+
+.success-icon {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #16a34a;
+
+  border-radius: 50%;
+
+  font-size: 25px;
+
+  margin-bottom: 15px;
+}
+
+.result-card h2 {
+  margin: 0 0 15px;
+}
+
+.result-card p {
+  color: #aab4cb;
+}
+
+
+/* ===============================
+   RESUME PREVIEW
+================================ */
+
+.resume-preview {
+  margin-top: 30px;
+}
+
+.resume-preview h3 {
+  margin-bottom: 15px;
+}
+
+.resume-text {
+  max-height: 400px;
+
+  overflow-y: auto;
+
+  padding: 25px;
+
+  background: #080d1d;
+
+  border: 1px solid #202a43;
+
+  border-radius: 12px;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+
+  line-height: 1.7;
+
+  font-size: 15px;
+
+  color: #dbe3f3;
+
+  text-align: left;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+.resume-text::-webkit-scrollbar {
+  width: 8px;
+}
+
+.resume-text::-webkit-scrollbar-track {
+  background: #0c1223;
+}
+
+.resume-text::-webkit-scrollbar-thumb {
+  background: #384663;
+
+  border-radius: 10px;
+}
+
+
+/* ===============================
+   AI ANALYZE BUTTON
+================================ */
+
+.ai-analyze-btn {
+  width: 100%;
+
+  margin-top: 25px;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #9333ea,
+    #7c3aed
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.ai-analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(
+      147,
+      51,
+      234,
+      0.3
+    );
+}
+
+.ai-analyze-btn:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+/* ===============================
+   AI RESULT CARD
+================================ */
+
+.ai-result-card {
+  margin-top: 30px;
+
+  padding: 35px;
+
+  background: #11182b;
+
+  border: 1px solid #263250;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 40px rgba(
+      0,
+      0,
+      0,
+      0.25
+    );
+}
+
+
+/* ===============================
+   AI HEADER
+================================ */
+
+.ai-result-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.ai-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #9333ea
+  );
+
+  border-radius: 14px;
+
+  font-size: 28px;
+
+  flex-shrink: 0;
+}
+
+.ai-result-header h2 {
+  margin: 0 0 5px;
+
+  font-size: 25px;
+}
+
+.ai-result-header p {
+  margin: 0;
+
+  color: #9ca8c5;
+}
+
+
+/* ===============================
+   SCORE BOX
+================================ */
+
+.score-box {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 22px 25px;
+
+  margin-bottom: 25px;
+
+  background: #080d1d;
+
+  border: 1px solid #293653;
+
+  border-radius: 12px;
+}
+
+.score-box div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.score-box span {
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.score-box small {
+  color: #8996b3;
+
+  font-size: 13px;
+}
+
+.score-box strong {
+  font-size: 32px;
+
+  color: #a78bfa;
+}
+
+
+/* ===============================
+   ANALYSIS SECTION
+================================ */
+
+.analysis-section {
+  margin-top: 20px;
+
+  padding: 22px;
+
+  background: #0b1122;
+
+  border: 1px solid #202a43;
+
+  border-radius: 14px;
+
+  transition: 0.2s;
+}
+
+.analysis-section:hover {
+  border-color: #38476a;
+
+  transform: translateY(-1px);
+}
+
+
+/* ===============================
+   SECTION HEADING
+================================ */
+
+.section-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.section-heading span {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #1b2440;
+
+  border-radius: 9px;
+
+  font-size: 17px;
+}
+
+.section-heading h3 {
+  margin: 0;
+
+  font-size: 18px;
+
+  color: #ffffff;
+}
+
+
+/* ===============================
+   SKILL TAGS
+================================ */
+
+.skill-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.skill-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 8px 13px;
+
+  background: #241b48;
+
+  border: 1px solid #5b3bb5;
+
+  color: #c4b5fd;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.skill-list p {
+  margin: 0;
+
+  color: #8996b3;
+
+  font-size: 14px;
+}
+
+
+/* ===============================
+   ANALYSIS LIST
+================================ */
+
+.analysis-list {
+  margin: 0;
+
+  padding-left: 20px;
+
+  color: #cbd5e1;
+}
+
+.analysis-list li {
+  margin-bottom: 10px;
+
+  line-height: 1.6;
+}
+
+.analysis-list li:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ===============================
+   SUCCESS LIST
+================================ */
+
+.success-list li::marker {
+  color: #22c55e;
+}
+
+
+/* ===============================
+   WARNING LIST
+================================ */
+
+.warning-list li::marker {
+  color: #f59e0b;
+}
+
+
+/* ===============================
+   ATS SECTION
+================================ */
+
+.ats-section {
+  background: linear-gradient(
+    135deg,
+    #111936,
+    #0b1122
+  );
+
+  border-color: #35456d;
+}
+
+.ats-text {
+  margin: 0;
+
+  color: #cbd5e1;
+
+  line-height: 1.8;
+
+  font-size: 15px;
+}
+
+
+/* ===============================
+   RAW AI RESPONSE
+================================ */
+
+.raw-analysis {
+  margin-top: 25px;
+
+  border: 1px solid #263250;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  background: #080d1d;
+}
+
+.raw-analysis summary {
+  padding: 16px 20px;
+
+  cursor: pointer;
+
+  color: #a78bfa;
+
+  font-weight: 600;
+
+  user-select: none;
+}
+
+.raw-analysis summary:hover {
+  background: #11182b;
+}
+
+.raw-analysis pre {
+  margin: 0;
+
+  padding: 20px;
+
+  border-top: 1px solid #202a43;
+
+  color: #aab4cb;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+
+  line-height: 1.7;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 14px;
+
+  max-height: 400px;
+
+  overflow-y: auto;
+}
+
+.raw-analysis pre::-webkit-scrollbar {
+  width: 8px;
+}
+
+.raw-analysis pre::-webkit-scrollbar-track {
+  background: #0c1223;
+}
+
+.raw-analysis pre::-webkit-scrollbar-thumb {
+  background: #384663;
+
+  border-radius: 10px;
+}
+
+
+/* ===============================
+   LOADING STATE
+================================ */
+
+button:disabled {
+  pointer-events: none;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+
+  .resume-navbar {
+    padding: 0 20px;
+  }
+
+  .resume-logo {
+    font-size: 17px;
+  }
+
+  .resume-container {
+    width: 92%;
+
+    margin-top: 30px;
+  }
+
+  .resume-header h1 {
+    font-size: 32px;
+  }
+
+  .resume-header span {
+    font-size: 14px;
+  }
+
+  .upload-card {
+    padding: 30px 20px;
+  }
+
+  .result-card,
+  .ai-result-card {
+    padding: 22px;
+  }
+
+  .ai-result-header {
+    align-items: flex-start;
+  }
+
+  .ai-result-header h2 {
+    font-size: 21px;
+  }
+
+  .score-box {
+    flex-direction: column;
+
+    gap: 15px;
+
+    text-align: center;
+  }
+
+  .score-box div {
+    align-items: center;
+  }
+
+  .score-box strong {
+    font-size: 30px;
+  }
+
+  .analysis-section {
+    padding: 18px;
+  }
+
+  .section-heading h3 {
+    font-size: 16px;
+  }
+
+  .skill-list {
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+
+    padding: 7px 11px;
+  }
+
+  .back-btn {
+    padding: 8px 12px;
+
+    font-size: 13px;
+  }
+}

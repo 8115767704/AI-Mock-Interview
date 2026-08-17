@@ -1,0 +1,215 @@
+.skill-gap-page {
+  min-height: 100vh;
+  background: #080d1d;
+  color: white;
+}
+
+.skill-navbar {
+  height: 70px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #263452;
+}
+
+.skill-logo {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.skill-logo span {
+  color: #8b5cf6;
+  margin-right: 8px;
+}
+
+.skill-back-btn,
+.back-dashboard-btn {
+  border: 1px solid #33456b;
+  background: #111a31;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.skill-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 25px;
+}
+
+.skill-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.skill-header p {
+  color: #8b5cf6;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skill-header hi {
+  font-size: 42px;
+  margin: 10px 0;
+}
+
+.skill-header span {
+  color: #9caed0;
+}
+
+.role-card,
+.progress-card,
+.skills-card,
+.recommendation-card {
+  background: #11192d;
+  border: 1px solid #29395c;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.role-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role-card small {
+  color: #94a6c8;
+}
+
+.role-card h2 {
+  margin-top: 8px;
+}
+
+.score-box {
+  text-align: center;
+}
+
+.score-box strong {
+  display: block;
+  font-size: 32px;
+  color: #8b5cf6;
+}
+
+.score-box span {
+  color: #9caed0;
+}
+
+.progress-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-title strong {
+  color: #8b5cf6;
+  font-size: 22px;
+}
+
+.skill-progress {
+  height: 12px;
+  background: #202c47;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.skill-progress div {
+  height: 100%;
+  background: #8b5cf6;
+  border-radius: 10px;
+}
+
+.progress-card p,
+.card-title p,
+.recommendation-list p {
+  color: #9caed0;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card-title > span {
+  font-size: 28px;
+}
+
+.card-title h2 {
+  margin: 0;
+}
+
+.card-title p {
+  margin: 5px 0 0;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-list span {
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: #182742;
+  color: #b9f6ce;
+  border: 1px solid #31533f;
+}
+
+.skill-list.missing span {
+  color: #ffd38a;
+  border-color: #624b25;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 15px;
+}
+
+.recommendation-list div {
+  padding: 18px;
+  border-radius: 10px;
+  background: #0b1326;
+  border: 1px solid #263452;
+}
+
+.recommendation-list strong {
+  font-size: 18px;
+}
+
+.recommendation-list p {
+  margin-bottom: 0;
+}
+
+.back-dashboard-btn {
+  display: block;
+  margin: 30px auto 0;
+}
+
+@media (max-width: 700px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .skill-header h1 {
+    font-size: 32px;
+  }
+}
