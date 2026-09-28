@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, useFetchers, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
+import { API_URL } from "../config";
 
 function Login() {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "https://ai-mock-interview-yvbd.vercel.app/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ResumeAnalyzer.css";
+import { API_URL } from "../config";
 
 function ResumeAnalyzer() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ function ResumeAnalyzer() {
       formData.append("resume", file);
 
       const response = await fetch(
-        "http://localhost:5000/api/resume/upload",
+        `${API_URL}/api/resume/upload`,
         {
           method: "POST",
           body: formData,
@@ -90,7 +91,7 @@ function ResumeAnalyzer() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/ai/analyze-resume",
+        `${API_URL}/api/ai/analyze-resume`,
         {
           method: "POST",
           headers: {
@@ -189,7 +190,7 @@ function ResumeAnalyzer() {
       .map((item) =>
         item
           .replace(/^[-•*]\s*/, "")
-          .replace(/^\d+[\).\s]+/, "")
+          .replace(/^\d+[).\s]+/, "")
           .trim()
       )
       .filter((item) => item.length > 0);

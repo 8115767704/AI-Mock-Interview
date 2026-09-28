@@ -1,9 +1,44 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const User = require("../models/User");
 
 const router = express.Router();
+const memoryUsers = [];
+
+const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+
+async function findUserByEmail(email) {
+  const normalizedEmail = normalizeEmail(email);
+
+  if (mongoose.connection.readyState === 1) {
+    return User.findOne({ email: normalizedEmail });
+  }
+
+  return memoryUsers.find((user) => user.email === normalizedEmail) || null;
+}
+
+async function createUserRecord({ name, email, password, role = "student" }) {
+  const normalizedEmail = normalizeEmail(email);
+
+  if (mongoose.connection.readyState === 1) {
+    return User.create({ name, email: normalizedEmail, password, role });
+  }
+
+  const user = {
+    _id: new mongoose.Types.ObjectId().toString(),
+    name,
+    email: normalizedEmail,
+    password,
+    role,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+
+  memoryUsers.push(user);
+  return user;
+}
 
 // REGISTER
 router.post("/register", async (req, res) => {
@@ -17,7 +52,8 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    const existingUser = await User.findOne({ email });
+    const normalizedEmail = normalizeEmail(email);
+    const existingUser = await findUserByEmail(normalizedEmail);
 
     if (existingUser) {
       return res.status(400).json({
@@ -28,9 +64,9 @@ router.post("/register", async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await User.create({
-      name,
-      email,
+    const user = await createUserRecord({
+      name: String(name).trim(),
+      email: normalizedEmail,
       password: hashedPassword,
     });
 
@@ -39,7 +75,7 @@ router.post("/register", async (req, res) => {
         userId: user._id,
         role: user.role,
       },
-      process.env.JWT_SECRET,
+      process.env.JWT_SECRET || "local-dev-secret",
       {
         expiresIn: "7d",
       }
@@ -78,7 +114,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const user = await User.findOne({ email });
+    const user = await findUserByEmail(email);
 
     if (!user) {
       return res.status(401).json({
@@ -87,10 +123,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    const isPasswordCorrect = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
 
     if (!isPasswordCorrect) {
       return res.status(401).json({
@@ -104,7 +137,7 @@ router.post("/login", async (req, res) => {
         userId: user._id,
         role: user.role,
       },
-      process.env.JWT_SECRET,
+      process.env.JWT_SECRET || "local-dev-secret",
       {
         expiresIn: "7d",
       }

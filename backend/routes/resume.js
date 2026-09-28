@@ -29,15 +29,9 @@ router.post("/upload", upload.single("resume"), async (req, res) => {
       });
     }
 
-    const parser = new PDFParse({
-  data: req.file.buffer,
-});
-
-const pdfData = await parser.getText();
-
-const resumeText = pdfData.text;
-
-await parser.destroy();
+    const parser = new PDFParse({ data: req.file.buffer });
+    const pdfData = await parser.getText();
+    const resumeText = pdfData.text || "";
 
     res.status(200).json({
       success: true,
